@@ -1,0 +1,53 @@
+## `InsertSqlAttribute`
+
+指定カラムのInsertSQL生成内容をカスタマイズする属性です。
+```csharp
+public class DapperAid.DataAnnotations.InsertSqlAttribute
+    : Attribute, _Attribute
+
+```
+
+Properties
+
+| Type | Name | Summary | 
+| --- | --- | --- | 
+| `Boolean` | RetrieveInsertedId | Insert時にこのカラムに採番されたIDを取得する場合、trueを指定します | 
+| `Boolean` | SetValue | このカラムについてのInsert列指定を生成するか否か | 
+| `String` | Sql | 設定値を直接指定する場合、設定値のSQL | 
+
+
+## `SelectSqlAttribute`
+
+SelectSQL生成内容をカスタマイズする属性です。
+```csharp
+public class DapperAid.DataAnnotations.SelectSqlAttribute
+    : Attribute, _Attribute
+
+```
+
+Properties
+
+| Type | Name | Summary | 
+| --- | --- | --- | 
+| `String` | Beginning | SQL文の冒頭に設定する文字列、既定では「select」。必要に応じ「select distinct」「select TOP 10」「with XXX(...) as (....) select」などを指定してください。 | 
+| `String` | DefaultOtherClauses | リスト取得SQL文の末尾にデフォルトで付加するSQL句（orderBy条件/limit/offset指定など）があれば設定します。 | 
+| `Boolean` | GroupByKey | group by句を生成しKey項目のカラムでグループ化する場合、trueを指定します。 | 
+
+
+## `UpdateSqlAttribute`
+
+指定カラムのUpdateSQL生成内容をカスタマイズする属性です。
+```csharp
+public class DapperAid.DataAnnotations.UpdateSqlAttribute
+    : Attribute, _Attribute
+
+```
+
+Properties
+
+| Type | Name | Summary | 
+| --- | --- | --- | 
+| `Boolean` | SetValue | このカラムについてのUpdate Set句を生成するか否か | 
+| `String` | Sql | 更新値を直接指定する場合、更新値のSQL | 
+
+
