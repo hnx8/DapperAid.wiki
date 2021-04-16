@@ -33,9 +33,13 @@ Static Methods
 | `Int32` | InsertRows(this `IDbConnection` connection, `IEnumerable<T>` records, `Expression<Func<T, Object>>` targetColumns = null, `Nullable<Int32>` timeout = null) | 指定されたレコードを一括挿入します。 | 
 | `Task<Int32>` | InsertRowsAsync(this `IDbConnection` connection, `IEnumerable<T>` records, `Expression<Func<T, Object>>` targetColumns = null, `Nullable<Int32>` timeout = null) | 指定されたレコードを非同期で一括挿入します。 | 
 | `T` | Select(this `IDbConnection` connection, `Expression<Func<T>>` keyValues, `Expression<Func<T, Object>>` targetColumns = null, `String` otherClauses = null, `Nullable<Int32>` timeout = null) | 指定されたレコードを取得します。 | 
-| `IReadOnlyList<T>` | Select(this `IDbConnection` connection, `Expression<Func<T, Boolean>>` where = null, `Expression<Func<T, Object>>` targetColumns = null, `String` otherClauses = null, `Nullable<Int32>` timeout = null) | 指定されたレコードを取得します。 | 
+| `IReadOnlyList<T>` | Select(this `IDbConnection` connection, `Expression<Func<T, Boolean>>` where = null, `String` otherClauses = null, `Nullable<Int32>` timeout = null) | 指定されたレコードを取得します。 | 
+| `IReadOnlyList<T>` | Select(this `IDbConnection` connection, `Expression<Func<T, Boolean>>` where, `Expression<Func<T, Object>>` targetColumns, `String` otherClauses = null, `Nullable<Int32>` timeout = null) | 指定されたレコードを取得します。 | 
+| `IReadOnlyList<TColumns>` | Select(this `IDbConnection` connection, `Expression<Func<TFrom, Boolean>>` where = null, `String` otherClauses = null, `Nullable<Int32>` timeout = null) | 指定されたレコードを取得します。 | 
 | `Task<T>` | SelectAsync(this `IDbConnection` connection, `Expression<Func<T>>` keyValues, `Expression<Func<T, Object>>` targetColumns = null, `String` otherClauses = null, `Nullable<Int32>` timeout = null) | 指定されたレコードを非同期で取得します。 | 
-| `Task<IReadOnlyList<T>>` | SelectAsync(this `IDbConnection` connection, `Expression<Func<T, Boolean>>` where = null, `Expression<Func<T, Object>>` targetColumns = null, `String` otherClauses = null, `Nullable<Int32>` timeout = null) | 指定されたレコードを非同期で取得します。 | 
+| `Task<IReadOnlyList<T>>` | SelectAsync(this `IDbConnection` connection, `Expression<Func<T, Boolean>>` where = null, `String` otherClauses = null, `Nullable<Int32>` timeout = null) | 指定されたレコードを非同期で取得します。 | 
+| `Task<IReadOnlyList<T>>` | SelectAsync(this `IDbConnection` connection, `Expression<Func<T, Boolean>>` where, `Expression<Func<T, Object>>` targetColumns, `String` otherClauses = null, `Nullable<Int32>` timeout = null) | 指定されたレコードを非同期で取得します。 | 
+| `Task<IReadOnlyList<TColumns>>` | SelectAsync(this `IDbConnection` connection, `Expression<Func<TFrom, Boolean>>` where = null, `String` otherClauses = null, `Nullable<Int32>` timeout = null) | 指定されたレコードを非同期で取得します。 | 
 | `void` | Truncate(this `IDbConnection` connection, `Nullable<Int32>` timeout = null) | 指定されたテーブルの全レコードを削除します。 | 
 | `Task` | TruncateAsync(this `IDbConnection` connection, `Nullable<Int32>` timeout = null) | 指定されたテーブルの全レコードを非同期で削除します。 | 
 | `Int32` | Update(this `IDbConnection` connection, `Expression<Func<T>>` values, `Expression<Func<T, Boolean>>` where, `Nullable<Int32>` timeout = null) | 指定された条件にマッチするレコードについて、指定されたカラムの値を更新します。 | 
@@ -79,9 +83,13 @@ Static Methods
 | `Int32` | InsertRows(this `IDbTransaction` transaction, `IEnumerable<T>` records, `Expression<Func<T, Object>>` targetColumns = null, `Nullable<Int32>` timeout = null) | 指定されたレコードを一括挿入します。 | 
 | `Task<Int32>` | InsertRowsAsync(this `IDbTransaction` transaction, `IEnumerable<T>` records, `Expression<Func<T, Object>>` targetColumns = null, `Nullable<Int32>` timeout = null) | 指定されたレコードを非同期で一括挿入します。 | 
 | `T` | Select(this `IDbTransaction` transaction, `Expression<Func<T>>` keyValues, `Expression<Func<T, Object>>` targetColumns = null, `String` otherClauses = null, `Nullable<Int32>` timeout = null) | 指定されたレコードを取得します。 | 
-| `IReadOnlyList<T>` | Select(this `IDbTransaction` transaction, `Expression<Func<T, Boolean>>` where = null, `Expression<Func<T, Object>>` targetColumns = null, `String` otherClauses = null, `Nullable<Int32>` timeout = null) | 指定されたレコードを取得します。 | 
+| `IReadOnlyList<T>` | Select(this `IDbTransaction` transaction, `Expression<Func<T, Boolean>>` where = null, `String` otherClauses = null, `Nullable<Int32>` timeout = null) | 指定されたレコードを取得します。 | 
+| `IReadOnlyList<T>` | Select(this `IDbTransaction` transaction, `Expression<Func<T, Boolean>>` where, `Expression<Func<T, Object>>` targetColumns, `String` otherClauses = null, `Nullable<Int32>` timeout = null) | 指定されたレコードを取得します。 | 
+| `IReadOnlyList<TColumns>` | Select(this `IDbTransaction` transaction, `Expression<Func<TFrom, Boolean>>` where = null, `String` otherClauses = null, `Nullable<Int32>` timeout = null) | 指定されたレコードを取得します。 | 
 | `Task<T>` | SelectAsync(this `IDbTransaction` transaction, `Expression<Func<T>>` keyValues, `Expression<Func<T, Object>>` targetColumns = null, `String` otherClauses = null, `Nullable<Int32>` timeout = null) | 指定されたレコードを非同期で取得します。 | 
-| `Task<IReadOnlyList<T>>` | SelectAsync(this `IDbTransaction` transaction, `Expression<Func<T, Boolean>>` where = null, `Expression<Func<T, Object>>` targetColumns = null, `String` otherClauses = null, `Nullable<Int32>` timeout = null) | 指定されたレコードを非同期で取得します。 | 
+| `Task<IReadOnlyList<T>>` | SelectAsync(this `IDbTransaction` transaction, `Expression<Func<T, Boolean>>` where = null, `String` otherClauses = null, `Nullable<Int32>` timeout = null) | 指定されたレコードを非同期で取得します。 | 
+| `Task<IReadOnlyList<T>>` | SelectAsync(this `IDbTransaction` transaction, `Expression<Func<T, Boolean>>` where, `Expression<Func<T, Object>>` targetColumns, `String` otherClauses = null, `Nullable<Int32>` timeout = null) | 指定されたレコードを非同期で取得します。 | 
+| `Task<IReadOnlyList<TColumns>>` | SelectAsync(this `IDbTransaction` transaction, `Expression<Func<TFrom, Boolean>>` where = null, `String` otherClauses = null, `Nullable<Int32>` timeout = null) | 指定されたレコードを非同期で取得します。 | 
 | `void` | Truncate(this `IDbTransaction` transaction, `Nullable<Int32>` timeout = null) | 指定されたテーブルの全レコードを削除します。 | 
 | `Task` | TruncateAsync(this `IDbTransaction` transaction, `Nullable<Int32>` timeout = null) | 指定されたテーブルの全レコードを非同期で削除します。 | 
 | `Int32` | Update(this `IDbTransaction` transaction, `Expression<Func<T>>` values, `Expression<Func<T, Boolean>>` where, `Nullable<Int32>` timeout = null) | 指定された条件にマッチするレコードについて、指定されたカラムの値を更新します。 | 
@@ -114,22 +122,25 @@ Methods
 | Type | Name | Summary | 
 | --- | --- | --- | 
 | `String` | AddParameter(`DynamicParameters` parameters, `String` proposedName, `Object` value) | パラメータをバインドします。 | 
-| `DynamicParameters` | BindValues(`Expression<Func<T>>` values) | ラムダ式の初期化子での各指定値をパラメータにバインドします。 | 
 | `String` | BuildCount() | 指定された型のテーブルに対するSELECT Count(*) SQLを生成します。 | 
 | `String` | BuildDelete() | 指定された型のテーブルに対するDELETE SQLを生成します。 | 
 | `String` | BuildInsert(`LambdaExpression` targetColumns = null) | 指定された型のテーブルに対するINSERT SQLを生成します。 | 
+| `String` | BuildInsert(`DynamicParameters` parameters, `Expression<Func<T>>` values) | 指定された型のテーブルに対するINSERT SQLを生成します。 | 
 | `String` | BuildInsertAndRetrieveId(`Expression<Func<T, Object>>` targetColumns) | 指定された型のテーブルにレコードを挿入し、[InsertSQL(RetrieveInsertedId = true)]属性の自動連番カラムで採番されたIDを当該プロパティへセットするSQLを生成します。 | 
 | `IEnumerable<String>` | BuildMultiInsert(`IEnumerable<T>` records, `Expression<Func<T, Object>>` targetColumns = null) | 一括Insert用SQLを生成します。 | 
 | `IEnumerable<String>` | BuildMultiUpsert(`IEnumerable<T>` records, `Expression<Func<T, Object>>` insertTargetColumns = null, `Expression<Func<T, Object>>` updateTargetColumns = null) | 一括Upsert用SQLを生成します。(既存レコードはUPDATE／未存在ならINSERTを行います) | 
 | `IEnumerable<String>` | BuildMultiUpsertUsingClause(`IEnumerable<T>` records, `IReadOnlyList<Column>` columns) | 一括Upsert(merge)のusing句を生成します。 | 
 | `String` | BuildSelect(`Expression<Func<T, Object>>` targetColumns = null) | 指定された型のテーブルに対するSELECT SQLを生成します。  targetColumns省略時は該当テーブルのマッピング対象列すべて、指定時は匿名型で定義された列のみを取得します。 | 
+| `String` | BuildSelect() | 指定された型のテーブルに対するSELECT SQLを生成します。  targetColumns省略時は該当テーブルのマッピング対象列すべて、指定時は匿名型で定義された列のみを取得します。 | 
 | `String` | BuildSelectOrderByEtc(`Expression<Func<T, Object>>` targetColumns = null, `String` otherClauses = null) | 指定された型のテーブルに対するSELECT SQLの末尾（group by, order by等)を生成します。 | 
+| `String` | BuildSelectOrderByEtc(`String` otherClauses = null) | 指定された型のテーブルに対するSELECT SQLの末尾（group by, order by等)を生成します。 | 
 | `String` | BuildTruncate() | 指定された型のテーブルに対するTRUNCATE SQLを生成します。 | 
 | `String` | BuildUpdate(`LambdaExpression` targetColumns = null) | 指定された型のテーブルに対するUPDATE SQLを生成します。  targetColumns省略時は該当テーブルのUpdate対象列すべて(ただしKey項目は除く)、指定時は対象列のみを値更新対象とします。 | 
+| `String` | BuildUpdate(`DynamicParameters` parameters, `Expression<Func<T>>` values) | 指定された型のテーブルに対するUPDATE SQLを生成します。  targetColumns省略時は該当テーブルのUpdate対象列すべて(ただしKey項目は除く)、指定時は対象列のみを値更新対象とします。 | 
 | `String` | BuildUpsert(`Expression<Func<T, Object>>` insertTargetColumns = null, `Expression<Func<T, Object>>` updateTargetColumns = null) | 指定された型のテーブルに対するUPSERT SQLを生成します。(既存レコードはUPDATE／未存在ならINSERTを行います) | 
 | `String` | BuildUpsertCond(`Expression<Func<T, Object>>` insertTargetColumns, `Expression<Func<T, Object>>` updateTargetColumns) | Upsert用SQL内の条件部分設定内容を生成します。 | 
 | `String` | BuildUpsertUpdateClause(`String` beginning, `String` columnValueTemplate, `Expression<Func<T, Object>>` updateTargetColumns) | Upsert用SQL内のupdate句設定内容を生成します。 | 
-| `String` | BuildUpsertUsingClause(`IReadOnlyList<Column>` columns) | 一括Upsert(merge)のusing句を生成します。 | 
+| `String` | BuildUpsertUsingClause(`IReadOnlyList<Column>` columns) | Upsert(merge)のusing句を生成します。 | 
 | `String` | BuildWhere(`T` data, `Func<Column, Boolean>` columnWhere) | 指定された条件のカラムによるWhere句を生成します。 | 
 | `String` | BuildWhere(`DynamicParameters` parameters, `Expression<Func<T>>` keyValues) | 指定された条件のカラムによるWhere句を生成します。 | 
 | `String` | BuildWhere(`DynamicParameters` parameters, `Expression<Func<T, Boolean>>` where) | 指定された条件のカラムによるWhere句を生成します。 | 
@@ -142,6 +153,7 @@ Methods
 | `String` | ToSqlLiteral(`Object` value) | 引数で指定された値をSQLリテラル値表記へと変換します。 | 
 | `String` | ToSqlLiteral(`String` value) | 引数で指定された値をSQLリテラル値表記へと変換します。 | 
 | `String` | ToSqlLiteral(`DateTime` value) | 引数で指定された値をSQLリテラル値表記へと変換します。 | 
+| `String` | TryBindSqlExpr(`DynamicParameters` parameters, `Column` column, `Expression` expression, `Boolean` opIsNot) | バインド値がDapperAid固有のSQL条件式記述用メソッドで値指定している場合は、  SQL条件式生成メソッドを呼び出してパラメータバインド・SQL組み立てを行います。 | 
 
 
 Static Fields
@@ -193,31 +205,44 @@ Methods
 | `Task<Int32>` | InsertRowsAsync(`IEnumerable<T>` records, `Expression<Func<T, Object>>` targetColumns = null) | 指定されたレコードを非同期で一括挿入します。 | 
 | `T` | Select(`Expression<Func<T>>` keyValues, `Expression<Func<T, Object>>` targetColumns = null, `String` otherClauses = null) | 指定されたレコードを取得します。 | 
 | `IReadOnlyList<T>` | Select(`Expression<Func<T, Boolean>>` where = null, `Expression<Func<T, Object>>` targetColumns = null, `String` otherClauses = null) | 指定されたレコードを取得します。 | 
+| `IReadOnlyList<TColumns>` | Select(`Expression<Func<TFrom, Boolean>>` where = null, `String` otherClauses = null) | 指定されたレコードを取得します。 | 
 | `Task<T>` | SelectAsync(`Expression<Func<T>>` keyValues, `Expression<Func<T, Object>>` targetColumns = null, `String` otherClauses = null) | 指定されたレコードを非同期で取得します。 | 
 | `Task<IReadOnlyList<T>>` | SelectAsync(`Expression<Func<T, Boolean>>` where = null, `Expression<Func<T, Object>>` targetColumns = null, `String` otherClauses = null) | 指定されたレコードを非同期で取得します。 | 
+| `Task<IReadOnlyList<TColumns>>` | SelectAsync(`Expression<Func<TFrom, Boolean>>` where = null, `String` otherClauses = null) | 指定されたレコードを非同期で取得します。 | 
 | `void` | Truncate() | 指定されたテーブルの全レコードを削除します。 | 
 | `Task` | TruncateAsync() | 指定されたテーブルの全レコードを非同期で削除します。 | 
 | `Int32` | Update(`Expression<Func<T>>` values, `Expression<Func<T, Boolean>>` where) | 指定された条件にマッチするレコードについて、指定されたカラムの値を更新します。 | 
 | `Int32` | Update(`T` data, `Expression<Func<T, Object>>` targetColumns = null) | 指定された条件にマッチするレコードについて、指定されたカラムの値を更新します。 | 
 | `Task<Int32>` | UpdateAsync(`Expression<Func<T>>` values, `Expression<Func<T, Boolean>>` where) | 指定された条件にマッチするレコードについて、指定されたカラムの値を非同期で更新します。 | 
 | `Task<Int32>` | UpdateAsync(`T` data, `Expression<Func<T, Object>>` targetColumns = null) | 指定された条件にマッチするレコードについて、指定されたカラムの値を非同期で更新します。 | 
-| `Int32` | UpdateOrInsertOnebyone(`IEnumerable<T>` records, `Expression<Func<T, Object>>` insertTargetColumns = null, `Expression<Func<T, Object>>` updateTargetColumns = null) | Upsert未対応DBMS向けに、指定されたレコードを一括挿入または更新します（既存レコードのUPDATEを試み、未存在だった場合にはINSERTを行います） | 
+| `Int32` | UpdateOrInsertOnebyone(`IEnumerable<T>` records, `Expression<Func<T, Object>>` insertTargetColumns = null, `Expression<Func<T, Object>>` updateTargetColumns = null) | Upsert未対応DBMS向けに、指定されたレコードを１件ずつ挿入または更新します（既存レコードのUPDATEを試み、未存在だった場合にはINSERTを行います） | 
+| `Task<Int32>` | UpdateOrInsertOnebyoneAsync(`IEnumerable<T>` records, `Expression<Func<T, Object>>` insertTargetColumns = null, `Expression<Func<T, Object>>` updateTargetColumns = null) | Upsert未対応DBMS向けに、指定されたレコードを非同期で１件ずつ挿入または更新します（既存レコードのUPDATEを試み、未存在だった場合にはINSERTを行います） | 
 
 
-## `ToSql`
+## `SqlExpr`
 
 DapperAidのSQL条件式記述用メソッド定義です。
 ```csharp
-public static class DapperAid.ToSql
+public class DapperAid.SqlExpr
+    : ISqlExpr
 
 ```
+
+Methods
+
+| Type | Name | Summary | 
+| --- | --- | --- | 
+| `String` | BuildSql(`String` methodName, `ReadOnlyCollection<Expression>` arguments, `QueryBuilder` builder, `DynamicParameters` parameters, `Column` column, `Boolean` opIsNot) | ※QueryBuilderからの呼び出し用：式木として記述されているメソッド・引数にもとづき、SQL条件式を生成しパラメータをバインドします | 
+
 
 Static Methods
 
 | Type | Name | Summary | 
 | --- | --- | --- | 
 | `T` | Between(`T` value1, `T` value2) | Where条件式の式木（ラムダ）で値として用いた場合、引数で指定された２つの値によりBETWEEN条件式が生成されます。  <example>  使用例：<c>con.Select&lt;T_USER&gt;(t =&gt; t.Col1 == ToSql.Between(val1, val2)); </c>→SQLは「where "Col1" between @P0 and @P01」などとなります。  </example> | 
-| `Boolean` | Eval(`String` sqlExpression) | Where条件式の式木（ラムダ）で条件式として用いた場合、引数で指定されたSQL条件式文字列がそのままWhere条件に追加されます。  <example>  使用例：<c>con.Select&lt;T_USER&gt;(t =&gt; Eval("rowid=xxx"))); </c>→SQLは「where rowid=xxx」などとなります。  </example> | 
+| `Boolean` | Eval(`String` sqlExpression) | Where条件式の式木（ラムダ）で条件式として用いた場合、引数で指定されたSQL条件式文字列がそのままWhere条件に追加されます。  <example>  使用例：<c>con.Select&lt;T_USER&gt;(t =&gt; Eval("rowid=xxx")); </c>→SQLは「where rowid=xxx」などとなります。  </example> | 
+| `Boolean` | Eval(`String` sqlExpression, `Object[]` bindvalueAndSubsequentsqlAsAlternately) | Where条件式の式木（ラムダ）で条件式として用いた場合、引数で指定されたSQL条件式文字列がそのままWhere条件に追加されます。  <example>  使用例：<c>con.Select&lt;T_USER&gt;(t =&gt; Eval("rowid=xxx")); </c>→SQLは「where rowid=xxx」などとなります。  </example> | 
+| `T` | Eval(`String` sqlExpression, `Object[]` bindvalueAndSubsequentsqlAsAlternately) | Where条件式の式木（ラムダ）で条件式として用いた場合、引数で指定されたSQL条件式文字列がそのままWhere条件に追加されます。  <example>  使用例：<c>con.Select&lt;T_USER&gt;(t =&gt; Eval("rowid=xxx")); </c>→SQLは「where rowid=xxx」などとなります。  </example> | 
 | `T` | In(`ICollection<T>` values) | Where条件式の式木（ラムダ）で値として用いた場合、引数で指定された値によりSQLのIN条件式が生成されます。  <example>  使用例：<c>con.Select&lt;T_USER&gt;(t =&gt; t.Col1 == ToSql.In(values)); </c>→SQLは「where "Col1" in(@Col1)」などとなります。  </example> | 
 | `T` | In(`String` sqlSubQuery) | Where条件式の式木（ラムダ）で値として用いた場合、引数で指定された値によりSQLのIN条件式が生成されます。  <example>  使用例：<c>con.Select&lt;T_USER&gt;(t =&gt; t.Col1 == ToSql.In(values)); </c>→SQLは「where "Col1" in(@Col1)」などとなります。  </example> | 
 | `String` | Like(`String` pattern) | Where条件式の式木（ラムダ）で値として用いた場合、引数で指定されたパターンによりSQLのLIKE条件式が生成されます。  <example>  使用例：<c>con.Select&lt;T_USER&gt;(t =&gt; t.Col1 == ToSql.Like("%abc%")); </c>→SQLは「where "Col1" like @Col1」などとなります。  </example> | 

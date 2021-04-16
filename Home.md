@@ -1,4 +1,4 @@
-# API References(日本語 only)
+# References
 
 ## [DapperAid](DapperAid)
 
@@ -6,7 +6,7 @@
 - [`IDbTransactionExtensions`](DapperAid#idbtransactionextensions)
 - [`QueryBuilder`](DapperAid#querybuilder)
 - [`QueryRunner`](DapperAid#queryrunner)
-- [`ToSql`](DapperAid#tosql)
+- [`SqlExpr`](DapperAid#sqlexpr)
 
 ## [DapperAid.DataAnnotations](DapperAid.DataAnnotations)
 
@@ -25,5 +25,7 @@
 ## [DapperAid.Helpers](DapperAid.Helpers)
 
 - [`ExpressionHelper`](DapperAid.Helpers#expressionhelper)
+- [`InstanceCreator`](DapperAid.Helpers#instancecreator)
 - [`MemberAccessor`](DapperAid.Helpers#memberaccessor)
 - [`TableInfo`](DapperAid.Helpers#tableinfo)
+

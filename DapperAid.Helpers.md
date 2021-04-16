@@ -11,8 +11,23 @@ Static Methods
 | Type | Name | Summary | 
 | --- | --- | --- | 
 | `T` | CastTo(this `Expression` exp) | ExpressionのBoxingを展開し、指定された型に変換して返します。 | 
-| `Object` | EvaluateValue(this `Expression` expression) | 式木が表している具体的な値を返します。 | 
+| `Object` | EvaluateValue(this `Expression` exp) | 式木が表している具体的な値を返します。 | 
 | `IEnumerable<String>` | GetMemberNames(`Expression` expression) | 引数の式木で指定されている項目名を返します。 | 
+
+
+## `InstanceCreator`
+
+オブジェクトについての高速な生成メソッドを提供します。
+```csharp
+public static class DapperAid.Helpers.InstanceCreator
+
+```
+
+Static Methods
+
+| Type | Name | Summary | 
+| --- | --- | --- | 
+| `T` | Create(`Type` t) | 引数で指定された型のオブジェクトを生成します。 | 
 
 
 ## `MemberAccessor`
