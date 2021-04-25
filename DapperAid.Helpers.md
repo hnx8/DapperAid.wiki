@@ -43,9 +43,9 @@ Static Methods
 | Type | Name | Summary | 
 | --- | --- | --- | 
 | `Object` | GetStaticValue(`PropertyInfo` prop) | 引数で指定された静的プロパティの値を返します。 | 
-| `Object` | GetStaticValue(`FieldInfo` field) | 引数で指定された静的プロパティの値を返します。 | 
+| `Object` | GetStaticValue(`FieldInfo` field) | 引数で指定された静的フィールドの値を返します。 | 
 | `Object` | GetValue(`Object` obj, `PropertyInfo` prop) | 引数で指定されたインスタンスプロパティの値を返します。 | 
-| `Object` | GetValue(`Object` obj, `FieldInfo` field) | 引数で指定されたインスタンスプロパティの値を返します。 | 
+| `Object` | GetValue(`Object` obj, `FieldInfo` field) | 引数で指定されたインスタンスフィールドの値を返します。 | 
 | `void` | SetValue(`Object` obj, `PropertyInfo` prop, `Object` value) | 引数で指定されたインスタンスプロパティの値を設定します。 | 
 
 
