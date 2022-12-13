@@ -1,8 +1,8 @@
-## `InsertSqlAttribute`
+## `InsertValueAttribute`
 
-指定カラムのInsertSQL生成内容をカスタマイズする属性です。
+指定カラムのInsert値SQL生成内容をカスタマイズする属性です。
 ```csharp
-public class DapperAid.DataAnnotations.InsertSqlAttribute
+public class DapperAid.DataAnnotations.InsertValueAttribute
     : Attribute, _Attribute
 
 ```
@@ -34,11 +34,11 @@ Properties
 | `Boolean` | GroupByKey | group by句を生成しKey項目のカラムでグループ化する場合、trueを指定します。 | 
 
 
-## `UpdateSqlAttribute`
+## `UpdateValueAttribute`
 
-指定カラムのUpdateSQL生成内容をカスタマイズする属性です。
+指定カラムのUpdate値SQL生成内容をカスタマイズする属性です。
 ```csharp
-public class DapperAid.DataAnnotations.UpdateSqlAttribute
+public class DapperAid.DataAnnotations.UpdateValueAttribute
     : Attribute, _Attribute
 
 ```

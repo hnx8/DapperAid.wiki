@@ -41,7 +41,7 @@ Methods
 | `DataTable` | GetSchema() |  | 
 | `DataTable` | GetSchema(`String` collectionName) |  | 
 | `DataTable` | GetSchema(`String` collectionName, `String[]` restrictionValues) |  | 
-| `void` | Open() | データベース接続を開きます。 | 
-| `Task` | OpenAsync(`CancellationToken` cancellationToken) | 非同期でデータベース接続を開きます。 | 
+| `void` | Open() | データベース接続を開き、トレースログを出力します。 | 
+| `Task` | OpenAsync(`CancellationToken` cancellationToken) | 非同期でデータベース接続を開き、トレースログを出力します。 | 
 
 

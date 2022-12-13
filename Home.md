@@ -10,9 +10,9 @@
 
 ## [DapperAid.DataAnnotations](DapperAid.DataAnnotations)
 
-- [`InsertSqlAttribute`](DapperAid.DataAnnotations#insertsqlattribute)
+- [`InsertValueAttribute`](DapperAid.DataAnnotations#insertvalueattribute)
 - [`SelectSqlAttribute`](DapperAid.DataAnnotations#selectsqlattribute)
-- [`UpdateSqlAttribute`](DapperAid.DataAnnotations#updatesqlattribute)
+- [`UpdateValueAttribute`](DapperAid.DataAnnotations#updatevalueattribute)
 
 ## [DapperAid.DbAccess](DapperAid.DbAccess)
 

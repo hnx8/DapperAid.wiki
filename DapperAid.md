@@ -40,6 +40,10 @@ Static Methods
 | `Task<IReadOnlyList<T>>` | SelectAsync(this `IDbConnection` connection, `Expression<Func<T, Boolean>>` where = null, `String` otherClauses = null, `Nullable<Int32>` timeout = null) | 指定されたテーブルからレコードのリストを非同期で取得します。 | 
 | `Task<IReadOnlyList<T>>` | SelectAsync(this `IDbConnection` connection, `Expression<Func<T, Boolean>>` where, `Expression<Func<T, Object>>` targetColumns, `String` otherClauses = null, `Nullable<Int32>` timeout = null) | 指定されたテーブルからレコードのリストを非同期で取得します。 | 
 | `Task<IReadOnlyList<TColumns>>` | SelectAsync(this `IDbConnection` connection, `Expression<Func<TFrom, Boolean>>` where = null, `String` otherClauses = null, `Nullable<Int32>` timeout = null) | 指定されたテーブルからレコードのリストを非同期で取得します。 | 
+| `T` | SelectFirstOrDefault(this `IDbConnection` connection, `Expression<Func<T, Boolean>>` where = null, `String` otherClauses = null, `Nullable<Int32>` timeout = null) | 指定されたテーブルからレコードを取得します。 | 
+| `TColumns` | SelectFirstOrDefault(this `IDbConnection` connection, `Expression<Func<TFrom, Boolean>>` where = null, `String` otherClauses = null, `Nullable<Int32>` timeout = null) | 指定されたテーブルからレコードを取得します。 | 
+| `Task<T>` | SelectFirstOrDefaultAsync(this `IDbConnection` connection, `Expression<Func<T, Boolean>>` where = null, `String` otherClauses = null, `Nullable<Int32>` timeout = null) | 指定されたテーブルからレコードを非同期で取得します。 | 
+| `Task<TColumns>` | SelectFirstOrDefaultAsync(this `IDbConnection` connection, `Expression<Func<TFrom, Boolean>>` where = null, `String` otherClauses = null, `Nullable<Int32>` timeout = null) | 指定されたテーブルからレコードを非同期で取得します。 | 
 | `void` | Truncate(this `IDbConnection` connection, `Nullable<Int32>` timeout = null) | 指定されたテーブルの全レコードを削除します。 | 
 | `Task` | TruncateAsync(this `IDbConnection` connection, `Nullable<Int32>` timeout = null) | 指定されたテーブルの全レコードを非同期で削除します。 | 
 | `Int32` | Update(this `IDbConnection` connection, `Expression<Func<T>>` values, `Expression<Func<T, Boolean>>` where, `Nullable<Int32>` timeout = null) | 指定された条件にマッチするレコードについて、指定されたカラムの値を更新します。 | 
@@ -90,6 +94,10 @@ Static Methods
 | `Task<IReadOnlyList<T>>` | SelectAsync(this `IDbTransaction` transaction, `Expression<Func<T, Boolean>>` where = null, `String` otherClauses = null, `Nullable<Int32>` timeout = null) | 指定されたテーブルからレコードのリストを非同期で取得します。 | 
 | `Task<IReadOnlyList<T>>` | SelectAsync(this `IDbTransaction` transaction, `Expression<Func<T, Boolean>>` where, `Expression<Func<T, Object>>` targetColumns, `String` otherClauses = null, `Nullable<Int32>` timeout = null) | 指定されたテーブルからレコードのリストを非同期で取得します。 | 
 | `Task<IReadOnlyList<TColumns>>` | SelectAsync(this `IDbTransaction` transaction, `Expression<Func<TFrom, Boolean>>` where = null, `String` otherClauses = null, `Nullable<Int32>` timeout = null) | 指定されたテーブルからレコードのリストを非同期で取得します。 | 
+| `T` | SelectFirstOrDefault(this `IDbTransaction` transaction, `Expression<Func<T, Boolean>>` where = null, `String` otherClauses = null, `Nullable<Int32>` timeout = null) | 指定されたテーブルからレコードを取得します。 | 
+| `TColumns` | SelectFirstOrDefault(this `IDbTransaction` transaction, `Expression<Func<TFrom, Boolean>>` where = null, `String` otherClauses = null, `Nullable<Int32>` timeout = null) | 指定されたテーブルからレコードを取得します。 | 
+| `Task<T>` | SelectFirstOrDefaultAsync(this `IDbTransaction` transaction, `Expression<Func<T, Boolean>>` where = null, `String` otherClauses = null, `Nullable<Int32>` timeout = null) | 指定されたテーブルからレコードを非同期で取得します。 | 
+| `Task<TColumns>` | SelectFirstOrDefaultAsync(this `IDbTransaction` transaction, `Expression<Func<TFrom, Boolean>>` where = null, `String` otherClauses = null, `Nullable<Int32>` timeout = null) | 指定されたテーブルからレコードを非同期で取得します。 | 
 | `void` | Truncate(this `IDbTransaction` transaction, `Nullable<Int32>` timeout = null) | 指定されたテーブルの全レコードを削除します。 | 
 | `Task` | TruncateAsync(this `IDbTransaction` transaction, `Nullable<Int32>` timeout = null) | 指定されたテーブルの全レコードを非同期で削除します。 | 
 | `Int32` | Update(this `IDbTransaction` transaction, `Expression<Func<T>>` values, `Expression<Func<T, Boolean>>` where, `Nullable<Int32>` timeout = null) | 指定された条件にマッチするレコードについて、指定されたカラムの値を更新します。 | 
@@ -156,7 +164,7 @@ Methods
 | `String` | TryBindSqlExpr(`DynamicParameters` parameters, `Column` column, `Expression` expression, `Boolean` opIsNot) | バインド値がDapperAid固有のSQL条件式記述用メソッドで値指定している場合は、  SQL条件式生成メソッドを呼び出してパラメータバインド・SQL組み立てを行います。 | 
 
 
-Static Fields
+Static Properties
 
 | Type | Name | Summary | 
 | --- | --- | --- | 
@@ -209,6 +217,8 @@ Methods
 | `Task<T>` | SelectAsync(`Expression<Func<T>>` keyValues, `Expression<Func<T, Object>>` targetColumns = null, `String` otherClauses = null) | 指定されたレコードを非同期で取得します。 | 
 | `Task<IReadOnlyList<T>>` | SelectAsync(`Expression<Func<T, Boolean>>` where = null, `Expression<Func<T, Object>>` targetColumns = null, `String` otherClauses = null) | 指定されたテーブルからレコードのリストを非同期で取得します。 | 
 | `Task<IReadOnlyList<TColumns>>` | SelectAsync(`Expression<Func<TFrom, Boolean>>` where = null, `String` otherClauses = null) | 指定されたテーブルからレコードのリストを非同期で取得します。 | 
+| `TColumns` | SelectFirstOrDefault(`Expression<Func<TFrom, Boolean>>` where = null, `String` otherClauses = null) | 指定されたテーブルからレコードを取得します。 | 
+| `Task<TColumns>` | SelectFirstOrDefaultAsync(`Expression<Func<TFrom, Boolean>>` where = null, `String` otherClauses = null) | 指定されたテーブルからレコードを非同期で取得します。 | 
 | `void` | Truncate() | 指定されたテーブルの全レコードを削除します。 | 
 | `Task` | TruncateAsync() | 指定されたテーブルの全レコードを非同期で削除します。 | 
 | `Int32` | Update(`Expression<Func<T>>` values, `Expression<Func<T, Boolean>>` where) | 指定された条件にマッチするレコードについて、指定されたカラムの値を更新します。 | 
@@ -245,6 +255,7 @@ Static Methods
 | `T` | Eval(`String` sqlExpression, `Object[]` bindvalueAndSubsequentsqlAsAlternately) | Where条件式の式木（ラムダ）で条件式として用いた場合、引数で指定されたSQL文字列およびバインド値がWhere条件として追加されます。  <example>  使用例：<c>con.Select&lt;T_USER&gt;(t =&gt; Eval("id=", idText, "AND pw=CRYPT(", pwText, ", pw)")); </c><para>→SQLは「where id= @P01 AND pw=CRYPT( @P02 , pw)」などとなり、変数idText,pwTextの保持値がパラメータバインドされます。</para></example> | 
 | `T` | In(`ICollection<T>` values) | Where条件式の式木（ラムダ）で値として用いた場合、引数で指定された値によりSQLのIN条件式が生成されます。  <example>  使用例：<c>con.Select&lt;T_USER&gt;(t =&gt; t.Col1 == ToSql.In(values)); </c>→SQLは「where "Col1" in(@Col1)」などとなります。  </example> | 
 | `T` | In(`String` sqlSubQuery) | Where条件式の式木（ラムダ）で値として用いた場合、引数で指定されたサブクエリ文字列によりIN条件式が生成されます。  <example>  使用例：<c>con.Select&lt;T_USER&gt;(t =&gt; t.Col1 == ToSql.In&lt;string&gt;("select x from ....")); </c>→SQLは「where "Col1" in(select x from....)」などとなります。  </example> | 
+| `T` | In(`String` sqlSubQuery, `Object[]` bindvalueAndSubsequentsqlAsAlternately) | Where条件式の式木（ラムダ）で値として用いた場合、引数で指定されたサブクエリ文字列およびバインド値によりIN条件式が生成されます。  <example>  使用例：<c>con.Select&lt;T_USER&gt;(t =&gt; t.Col1 == ToSql.In&lt;string&gt;("select x from ....")); </c>→SQLは「where "Col1" in(select x from....)」などとなります。  </example> | 
 | `String` | Like(`String` pattern) | Where条件式の式木（ラムダ）で値として用いた場合、引数で指定されたパターンによりSQLのLIKE条件式が生成されます。  <example>  使用例：<c>con.Select&lt;T_USER&gt;(t =&gt; t.Col1 == ToSql.Like("%abc%")); </c>→SQLは「where "Col1" like @Col1」などとなります。  </example> | 
 
 
