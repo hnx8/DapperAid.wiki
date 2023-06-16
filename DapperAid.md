@@ -41,8 +41,10 @@ Static Methods
 | `Task<IReadOnlyList<T>>` | SelectAsync(this `IDbConnection` connection, `Expression<Func<T, Boolean>>` where, `Expression<Func<T, Object>>` targetColumns, `String` otherClauses = null, `Nullable<Int32>` timeout = null) | 指定されたテーブルからレコードのリストを非同期で取得します。 | 
 | `Task<IReadOnlyList<TColumns>>` | SelectAsync(this `IDbConnection` connection, `Expression<Func<TFrom, Boolean>>` where = null, `String` otherClauses = null, `Nullable<Int32>` timeout = null) | 指定されたテーブルからレコードのリストを非同期で取得します。 | 
 | `T` | SelectFirstOrDefault(this `IDbConnection` connection, `Expression<Func<T, Boolean>>` where = null, `String` otherClauses = null, `Nullable<Int32>` timeout = null) | 指定されたテーブルからレコードを取得します。 | 
+| `T` | SelectFirstOrDefault(this `IDbConnection` connection, `Expression<Func<T, Boolean>>` where, `Expression<Func<T, Object>>` targetColumns, `String` otherClauses = null, `Nullable<Int32>` timeout = null) | 指定されたテーブルからレコードを取得します。 | 
 | `TColumns` | SelectFirstOrDefault(this `IDbConnection` connection, `Expression<Func<TFrom, Boolean>>` where = null, `String` otherClauses = null, `Nullable<Int32>` timeout = null) | 指定されたテーブルからレコードを取得します。 | 
 | `Task<T>` | SelectFirstOrDefaultAsync(this `IDbConnection` connection, `Expression<Func<T, Boolean>>` where = null, `String` otherClauses = null, `Nullable<Int32>` timeout = null) | 指定されたテーブルからレコードを非同期で取得します。 | 
+| `Task<T>` | SelectFirstOrDefaultAsync(this `IDbConnection` connection, `Expression<Func<T, Boolean>>` where, `Expression<Func<T, Object>>` targetColumns, `String` otherClauses = null, `Nullable<Int32>` timeout = null) | 指定されたテーブルからレコードを非同期で取得します。 | 
 | `Task<TColumns>` | SelectFirstOrDefaultAsync(this `IDbConnection` connection, `Expression<Func<TFrom, Boolean>>` where = null, `String` otherClauses = null, `Nullable<Int32>` timeout = null) | 指定されたテーブルからレコードを非同期で取得します。 | 
 | `void` | Truncate(this `IDbConnection` connection, `Nullable<Int32>` timeout = null) | 指定されたテーブルの全レコードを削除します。 | 
 | `Task` | TruncateAsync(this `IDbConnection` connection, `Nullable<Int32>` timeout = null) | 指定されたテーブルの全レコードを非同期で削除します。 | 
@@ -95,8 +97,10 @@ Static Methods
 | `Task<IReadOnlyList<T>>` | SelectAsync(this `IDbTransaction` transaction, `Expression<Func<T, Boolean>>` where, `Expression<Func<T, Object>>` targetColumns, `String` otherClauses = null, `Nullable<Int32>` timeout = null) | 指定されたテーブルからレコードのリストを非同期で取得します。 | 
 | `Task<IReadOnlyList<TColumns>>` | SelectAsync(this `IDbTransaction` transaction, `Expression<Func<TFrom, Boolean>>` where = null, `String` otherClauses = null, `Nullable<Int32>` timeout = null) | 指定されたテーブルからレコードのリストを非同期で取得します。 | 
 | `T` | SelectFirstOrDefault(this `IDbTransaction` transaction, `Expression<Func<T, Boolean>>` where = null, `String` otherClauses = null, `Nullable<Int32>` timeout = null) | 指定されたテーブルからレコードを取得します。 | 
+| `T` | SelectFirstOrDefault(this `IDbTransaction` transaction, `Expression<Func<T, Boolean>>` where, `Expression<Func<T, Object>>` targetColumns, `String` otherClauses = null, `Nullable<Int32>` timeout = null) | 指定されたテーブルからレコードを取得します。 | 
 | `TColumns` | SelectFirstOrDefault(this `IDbTransaction` transaction, `Expression<Func<TFrom, Boolean>>` where = null, `String` otherClauses = null, `Nullable<Int32>` timeout = null) | 指定されたテーブルからレコードを取得します。 | 
 | `Task<T>` | SelectFirstOrDefaultAsync(this `IDbTransaction` transaction, `Expression<Func<T, Boolean>>` where = null, `String` otherClauses = null, `Nullable<Int32>` timeout = null) | 指定されたテーブルからレコードを非同期で取得します。 | 
+| `Task<T>` | SelectFirstOrDefaultAsync(this `IDbTransaction` transaction, `Expression<Func<T, Boolean>>` where, `Expression<Func<T, Object>>` targetColumns, `String` otherClauses = null, `Nullable<Int32>` timeout = null) | 指定されたテーブルからレコードを非同期で取得します。 | 
 | `Task<TColumns>` | SelectFirstOrDefaultAsync(this `IDbTransaction` transaction, `Expression<Func<TFrom, Boolean>>` where = null, `String` otherClauses = null, `Nullable<Int32>` timeout = null) | 指定されたテーブルからレコードを非同期で取得します。 | 
 | `void` | Truncate(this `IDbTransaction` transaction, `Nullable<Int32>` timeout = null) | 指定されたテーブルの全レコードを削除します。 | 
 | `Task` | TruncateAsync(this `IDbTransaction` transaction, `Nullable<Int32>` timeout = null) | 指定されたテーブルの全レコードを非同期で削除します。 | 
@@ -217,7 +221,9 @@ Methods
 | `Task<T>` | SelectAsync(`Expression<Func<T>>` keyValues, `Expression<Func<T, Object>>` targetColumns = null, `String` otherClauses = null) | 指定されたレコードを非同期で取得します。 | 
 | `Task<IReadOnlyList<T>>` | SelectAsync(`Expression<Func<T, Boolean>>` where = null, `Expression<Func<T, Object>>` targetColumns = null, `String` otherClauses = null) | 指定されたテーブルからレコードのリストを非同期で取得します。 | 
 | `Task<IReadOnlyList<TColumns>>` | SelectAsync(`Expression<Func<TFrom, Boolean>>` where = null, `String` otherClauses = null) | 指定されたテーブルからレコードのリストを非同期で取得します。 | 
+| `T` | SelectFirstOrDefault(`Expression<Func<T, Boolean>>` where = null, `Expression<Func<T, Object>>` targetColumns = null, `String` otherClauses = null) | 指定されたテーブルからレコードを取得します。 | 
 | `TColumns` | SelectFirstOrDefault(`Expression<Func<TFrom, Boolean>>` where = null, `String` otherClauses = null) | 指定されたテーブルからレコードを取得します。 | 
+| `Task<T>` | SelectFirstOrDefaultAsync(`Expression<Func<T, Boolean>>` where = null, `Expression<Func<T, Object>>` targetColumns = null, `String` otherClauses = null) | 指定されたテーブルからレコードを非同期で取得します。 | 
 | `Task<TColumns>` | SelectFirstOrDefaultAsync(`Expression<Func<TFrom, Boolean>>` where = null, `String` otherClauses = null) | 指定されたテーブルからレコードを非同期で取得します。 | 
 | `void` | Truncate() | 指定されたテーブルの全レコードを削除します。 | 
 | `Task` | TruncateAsync() | 指定されたテーブルの全レコードを非同期で削除します。 | 
