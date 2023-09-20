@@ -18,6 +18,8 @@ Static Methods
 | `Task<Int32>` | DeleteAsync(this `IDbConnection` connection, `Expression<Func<T, Boolean>>` where) | 指定された条件にマッチするレコードを非同期で削除します。 | 
 | `Task<Int32>` | DeleteAsync(this `IDbConnection` connection, `Expression<Func<T, Boolean>>` where, `Nullable<Int32>` timeout = null) | 指定された条件にマッチするレコードを非同期で削除します。 | 
 | `Task<Int32>` | DeleteAsync(this `IDbConnection` connection, `T` data, `Nullable<Int32>` timeout = null) | 指定されたレコードを非同期で削除します。 | 
+| `QueryBuilder` | GetDapperAidQueryBuilder(this `IDbConnection` connection) | このDB接続（DB接続文字列）で利用するSQL生成QueryBuilderオブジェクトを取得します。 | 
+| `QueryBuilder` | GetDapperAidQueryBuilder(`String` connectionString) | 指定されたDB接続文字列のDBConnectionで利用するSQL生成QueryBuilderオブジェクトを取得します。 | 
 | `Int32` | Insert(this `IDbConnection` connection, `Expression<Func<T>>` values) | 指定された値でレコードを挿入します。 | 
 | `Int32` | Insert(this `IDbConnection` connection, `Expression<Func<T>>` values, `Nullable<Int32>` timeout = null) | 指定された値でレコードを挿入します。 | 
 | `Int32` | Insert(this `IDbConnection` connection, `T` data, `Expression<Func<T, Object>>` targetColumns = null, `Nullable<Int32>` timeout = null) | 指定されたレコードを挿入します。 | 
@@ -32,6 +34,7 @@ Static Methods
 | `Task<Int32>` | InsertOrUpdateRowsAsync(this `IDbConnection` connection, `IEnumerable<T>` records, `Expression<Func<T, Object>>` insertTargetColumns = null, `Expression<Func<T, Object>>` updateTargetColumns = null, `Nullable<Int32>` timeout = null) | 指定されたレコードを非同期で一括挿入または更新します。(既存レコードはUPDATE／未存在ならINSERTを行います) | 
 | `Int32` | InsertRows(this `IDbConnection` connection, `IEnumerable<T>` records, `Expression<Func<T, Object>>` targetColumns = null, `Nullable<Int32>` timeout = null) | 指定されたレコードを一括挿入します。 | 
 | `Task<Int32>` | InsertRowsAsync(this `IDbConnection` connection, `IEnumerable<T>` records, `Expression<Func<T, Object>>` targetColumns = null, `Nullable<Int32>` timeout = null) | 指定されたレコードを非同期で一括挿入します。 | 
+| `void` | MapDapperAid(`QueryBuilder` queryBuilderInstance, `String` connectionString) | 引数で指定されたSQL生成QueryBuilderオブジェクトを、特定のDB接続文字列をもつDBConnectionオブジェクトで使用するよう紐づけを行います。 | 
 | `T` | Select(this `IDbConnection` connection, `Expression<Func<T>>` keyValues, `Expression<Func<T, Object>>` targetColumns = null, `String` otherClauses = null, `Nullable<Int32>` timeout = null) | 指定されたレコードを取得します。 | 
 | `IReadOnlyList<T>` | Select(this `IDbConnection` connection, `Expression<Func<T, Boolean>>` where = null, `String` otherClauses = null, `Nullable<Int32>` timeout = null) | 指定されたテーブルからレコードのリストを取得します。 | 
 | `IReadOnlyList<T>` | Select(this `IDbConnection` connection, `Expression<Func<T, Boolean>>` where, `Expression<Func<T, Object>>` targetColumns, `String` otherClauses = null, `Nullable<Int32>` timeout = null) | 指定されたテーブルからレコードのリストを取得します。 | 
@@ -52,6 +55,7 @@ Static Methods
 | `Int32` | Update(this `IDbConnection` connection, `T` data, `Expression<Func<T, Object>>` targetColumns = null, `Nullable<Int32>` timeout = null) | 指定されたレコードを更新します。 | 
 | `Task<Int32>` | UpdateAsync(this `IDbConnection` connection, `Expression<Func<T>>` values, `Expression<Func<T, Boolean>>` where, `Nullable<Int32>` timeout = null) | 指定された条件にマッチするレコードについて、指定されたカラムの値を非同期で更新します。 | 
 | `Task<Int32>` | UpdateAsync(this `IDbConnection` connection, `T` data, `Expression<Func<T, Object>>` targetColumns = null, `Nullable<Int32>` timeout = null) | 指定されたレコードを非同期で更新します。 | 
+| `void` | UseDapperAid(this `IDbConnection` connection, `QueryBuilder` queryBuilderInstance) | このDB接続（DB接続文字列）でDapperAidを利用する際のSQL生成QueryBuilderオブジェクトを指定します。 | 
 
 
 ## `IDbTransactionExtensions`
@@ -112,11 +116,18 @@ Static Methods
 
 ## `QueryBuilder`
 
-Dapperで実行するSQL/パラメータを組み立てるクラスです。
+Dapperで実行するSQL/パラメータを組み立てるクラスです。  DBMSに応じたサブクラスによりオーバーライドされます。
 ```csharp
-public class DapperAid.QueryBuilder
+public abstract class DapperAid.QueryBuilder
 
 ```
+
+Fields
+
+| Type | Name | Summary | 
+| --- | --- | --- | 
+| `Dictionary<Type, Func<Object, String>>` | _literalConverters | 型の値をSQLリテラル値表記へと変換する処理の対応付けDictionary | 
+
 
 Properties
 
@@ -134,6 +145,7 @@ Methods
 | Type | Name | Summary | 
 | --- | --- | --- | 
 | `String` | AddParameter(`DynamicParameters` parameters, `String` proposedName, `Object` value) | パラメータをバインドします。 | 
+| `void` | AddSqlLiteralConverter(`Func<T, String>` convertMethod) | 引数で指定された型の値について、SQLリテラル値表記への変換処理を設定します。 | 
 | `String` | BuildCount() | 指定された型のテーブルに対するSELECT Count(*) SQLを生成します。 | 
 | `String` | BuildDelete() | 指定された型のテーブルに対するDELETE SQLを生成します。 | 
 | `String` | BuildInsert(`LambdaExpression` targetColumns = null) | 指定された型のテーブルに対するINSERT SQLを生成します。 | 
@@ -162,9 +174,11 @@ Methods
 | `TableInfo` | GetTableInfo() | 指定された型のテーブル情報を取得します。 | 
 | `TableInfo` | GetTableInfo(`Type` tableType) | 指定された型のテーブル情報を取得します。 | 
 | `Boolean` | IsNull(`Object` value) | 引数の値がnullに相当する値であればtrueを返します。 | 
+| `void` | MapDbConnectionString(`String` connectionString) | このQueryBuilderオブジェクトを、指定されたDB接続文字列のDbConnectionオブジェクトで使用するよう紐づけます。 | 
 | `String` | ToSqlLiteral(`Object` value) | 引数で指定された値をSQLリテラル値表記へと変換します。 | 
 | `String` | ToSqlLiteral(`String` value) | 引数で指定された値をSQLリテラル値表記へと変換します。 | 
 | `String` | ToSqlLiteral(`DateTime` value) | 引数で指定された値をSQLリテラル値表記へと変換します。 | 
+| `String` | ToSqlLiteral(`Byte[]` value) | 引数で指定された値をSQLリテラル値表記へと変換します。 | 
 | `String` | TryBindSqlExpr(`DynamicParameters` parameters, `Column` column, `Expression` expression, `Boolean` opIsNot) | バインド値がDapperAid固有のSQL条件式記述用メソッドで値指定している場合は、  SQL条件式生成メソッドを呼び出してパラメータバインド・SQL組み立てを行います。 | 
 
 
@@ -172,7 +186,7 @@ Static Properties
 
 | Type | Name | Summary | 
 | --- | --- | --- | 
-| `QueryBuilder` | DefaultInstance | DapperAidの拡張メソッドで使用する既定のQueryBuilderオブジェクトです。 | 
+| `QueryBuilder` | DefaultInstance | DB接続（DB接続文字列）毎のQueryBuilderオブジェクトを紐づけない場合の  DapperAidの拡張メソッドで使用する既定のQueryBuilderオブジェクトです。 | 
 
 
 ## `QueryRunner`
