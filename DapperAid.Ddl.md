@@ -19,6 +19,7 @@ Static Methods
 | Type | Name | Summary | 
 | --- | --- | --- | 
 | `String` | GenerateCreateSQL(`QueryBuilder` queryBuilder = null) | テーブルマッピングクラスの定義内容をもとに、CreateTableのSQLを生成します。 | 
+| `String` | GenerateCreateSQL(`Type` type, `QueryBuilder` queryBuilder = null) | テーブルマッピングクラスの定義内容をもとに、CreateTableのSQLを生成します。 | 
 | `String` | GenerateTableDefTSV(`QueryBuilder` queryBuilder = null) | テーブルマッピングクラスの定義内容をもとに、テーブル定義内容のタブ区切りテキストを生成します。 | 
 
 
