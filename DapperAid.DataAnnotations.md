@@ -29,9 +29,10 @@ Properties
 
 | Type | Name | Summary | 
 | --- | --- | --- | 
-| `String` | Beginning | SQL文の冒頭に設定する文字列、既定では「select」。必要に応じ「select distinct」「select TOP 10」「with XXX(...) as (....) select」などを指定してください。 | 
-| `String` | DefaultOtherClauses | リスト取得SQL文の末尾にデフォルトで付加するSQL句（orderBy条件/limit/offset指定など）があれば設定します。 | 
-| `Boolean` | GroupByKey | group by句を生成しKey項目のカラムでグループ化する場合、trueを指定します。 | 
+| `String` | BaseWhereClauses | SelectSQL文のWhere条件として必ず指定するSQL句（「deleted_at is null」など）があれば設定します。 | 
+| `String` | Beginning | SelectSQL文の冒頭に設定する文字列、既定では「select」。必要に応じ「select distinct」「select TOP 10」「with XXX(...) as (....) select」などを指定してください。 | 
+| `String` | DefaultOtherClauses | SelectSQL文の末尾に、otherClausesが未指定だった場合にデフォルトで付加するSQL句（orderBy条件/limit/offset指定など）があれば設定します。 | 
+| `Boolean` | GroupByKey | SelectSQL文でgroup by句を生成しKey項目のカラムでグループ化する場合、trueを指定します。 | 
 
 
 ## `UpdateValueAttribute`
